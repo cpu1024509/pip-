@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "count": 15,
+  "scope": "Isolated DOM tests of presentation module; no hardware measurements or 3D reconstruction"
+}

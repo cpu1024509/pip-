@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "count": 21,
+  "results": [
+    "Fresh page never opens chooser or connects by itself",
+    "Exact saved ID auto-connects without chooser, STOP precedes HELLO, never ARM",
+    "No automatic switch to a different authorised device",
+    "Revoked permission never launches chooser automatically",
+    "Disabled remembered preference survives and does not auto-connect",
+    "Missing getDevices falls back visibly, no settings or chooser forced",
+    "Lookup rejection is bounded and does not retry",
+    "Hung lookup times out without auto retry",
+    "Forget during lookup cancels late result",
+    "Cancel during lookup blocks late automatic connection",
+    "Explicit Find Pip supersedes a pending remembered lookup",
+    "First explicit choice is saved only after matching stopped telemetry",
+    "Auto-connected nonstopped telemetry is not accepted as ready",
+    "Auto-connect requires zero-wheel stopped telemetry",
+    "Auto-connect hang retains existing12second GATT timeout and cancellation",
+    "Missing firmware response times out without restoring motion or retrying",
+    "Disconnect does not auto-reconnect in the same page session",
+    "Connect saved Pip performs an explicit retry without a chooser",
+    "Storage blocked does not prevent normal explicit connection",
+    "Forget saved choice leaves current connection untouched and disables future auto-connect",
+    "Turning off remember during a saved GATT attempt cancels late completion"
+  ],
+  "scope": "Complete-page jsdom with mocked Web Bluetooth, local storage and timers. No real browser persistence, OS pairing or radio test."
+}

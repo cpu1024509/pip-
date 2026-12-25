@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/elecfreaks/pxt-TPBot",
+  "commit": "75272afaa765f26e5f29ff33480ddf56256f6642",
+  "files": [
+    {
+      "file": "V1.ts",
+      "url": "https://raw.githubusercontent.com/elecfreaks/pxt-TPBot/75272afaa765f26e5f29ff33480ddf56256f6642/V1.ts",
+      "sha256": "23cd17b7a6f2eea449eacd013d97b80edeb047167776701a914ba30605cb312f"
+    },
+    {
+      "file": "V2.ts",
+      "url": "https://raw.githubusercontent.com/elecfreaks/pxt-TPBot/75272afaa765f26e5f29ff33480ddf56256f6642/V2.ts",
+      "sha256": "98314dcb019c13d8e6b055e49b03746f7c4f04d43317881330660100d6b4f520"
+    },
+    {
+      "file": "main.ts",
+      "url": "https://raw.githubusercontent.com/elecfreaks/pxt-TPBot/75272afaa765f26e5f29ff33480ddf56256f6642/main.ts",
+      "sha256": "5c779015c862b2210b820b6344d5c0ab9006607974fa204769409678a27fa143"
+    },
+    {
+      "file": "pxt.json",
+      "url": "https://raw.githubusercontent.com/elecfreaks/pxt-TPBot/75272afaa765f26e5f29ff33480ddf56256f6642/pxt.json",
+      "sha256": "4d640b33f70765a98bcb4b4c151340a1464913c72a33308c18776945919d931d"
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/elecfreaks/pxt-TPBot/75272afaa765f26e5f29ff33480ddf56256f6642/LICENSE",
+      "sha256": "7f7423127a6f20054a92de2e5811679749a525449c8b35735d13dfaad19b7b16"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+using project: /home/user/pip-rc-material-v2726/target-build/pxt.json
+using config: /home/user/pip-rc-material-v2726/target-build/mkc.json
+using editor: https://makecode.microbit.org/beta v9.1.3
+adding missing package microphone
+write /home/user/pip-rc-material-v2726/target-build/built/yotta.json
+write /home/user/pip-rc-material-v2726/target-build/built/codal.json
+write /home/user/pip-rc-material-v2726/target-build/built/mbdal-binary.asm
+write /home/user/pip-rc-material-v2726/target-build/built/mbdal-binary.hex
+write /home/user/pip-rc-material-v2726/target-build/built/mbcodal-binary.asm
+write /home/user/pip-rc-material-v2726/target-build/built/mbcodal-binary.hex
+write /home/user/pip-rc-material-v2726/target-build/built/binary.hex
+Build OK

@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "vectors": 40405,
+  "reference": "reference/tpbot-official/V1.ts",
+  "scope": "All integer power pairs -100..100 plus saturation; raw frames only, no hardware validation. Local request buffers replace upstream shared buffer; inputs are rounded before encoding."
+}

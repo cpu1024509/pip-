@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "count": 7,
+  "results": [
+    "Cancel then late success closes abandoned link, does not handshake or overwrite cancellation",
+    "Timeout then late success closes abandoned link without retry or arm",
+    "Old completion while newer same-device attempt is pending cannot disconnect the new owner",
+    "Old completion after newer same-device success cannot disconnect it or start a second handshake",
+    "If both attempts are cancelled, both late completions are cleaned up",
+    "Old-device late completion closes only the old link while a different device stays connected",
+    "Late native rejection after Cancel stays handled and cannot restart control"
+  ],
+  "scope": "Chromium with mocked Bluetooth, native promise timing and controlled clock. Not real radio/OS validation."
+}

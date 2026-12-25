@@ -1,0 +1,175 @@
+
+> pip-rc@2.72.6 test
+> node tools/test_web.js && node tools/test_browser.cjs && node tools/test_gamepad_page.cjs && node tools/test_connection_failures.cjs && node tools/test_gamepad.cjs && node tools/test_remembered.cjs && node tools/test_remembered_browser.cjs && node tools/test_sonar.cjs && node tools/test_gatt_cleanup.cjs && node tools/test_tpbot_protocol.cjs && node tools/test_split_compiled.js && node tools/test_split_page.cjs
+
+PASS Valid telemetry parses
+PASS Reject T,2678,7,R,40,0,0
+PASS Reject T,2726,7,Z,40,0,0,50
+PASS Reject T,2726,7,R,NaN,0,0,50
+PASS Reject T,2726,7,R,40,101,0,50
+PASS Reject T,2726,-1,R,40,0,0,50
+PASS Reject T,2726,7,R,40,0,0,garbage,50
+PASS WASD single direction and conflicting keys neutral
+PASS Reject invalid packed lighting -1
+PASS Reject invalid packed lighting 9
+PASS Reject invalid packed lighting NaN
+PASS Reject invalid packed lighting 1.5
+PASS Decode lighting choices without RGB
+PASS Writes serialized with no motion backlog
+PASS STOP preempts queued motion
+PASS Cleared directions never sent after STOP
+PASS Write errors close command queue
+PASS CAR signed LEFT steering reaches Bluetooth writer
+PASS CAR signed reverse steering reaches Bluetooth writer
+PASS CAR valid full-width epoch fits writer and firmware frame bound
+PASS CAR rejects malformed signed write "P1,F,7,100,-65\nP1,A"
+PASS CAR rejects malformed signed write "P1,F,-7,100,-65"
+PASS CAR rejects malformed signed write "P1,R,7,100,-65"
+PASS CAR rejects malformed signed write "P1,F,7,100,--65"
+PASS CAR rejects malformed signed write "P1,F,7,100,-65;"
+PASS CAR rejects malformed signed write "P1,F,7,100,-650"
+PASS CAR rejects malformed signed write "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+PASS No controller light-bar UI or HID code
+PASS Page starts offline with disabled movement
+PASS Connection sends handshake but never arms
+PASS Live central sonar and firmware
+PASS Speed reflects firmware and never an optimistic request
+PASS Speed button sends stationary setting request, not drive
+PASS Speed selection highlights only after telemetry confirmation
+PASS Explicit arm requires confirmation and sends arm frame
+PASS Countdown receives heartbeat with new epoch
+PASS Initial release sends immediate stop frame
+PASS Unknown distance shows explicitly unknown manual-ready state
+PASS Known distance returns normal ready label
+PASS W sends forward only when manual ready
+PASS Speed selection disabled while holding movement
+PASS Key release sends immediate zero request
+PASS Space is unassigned, no horn command
+PASS Held Space auto-repeat does not flood horn
+PASS Escape remains full STOP
+PASS Lost focus sends full disarm
+PASS Stale telemetry disables control and removes live distance
+TOTAL 47 PASS
+LAYOUT browser/page ready
+LAYOUT offline navigation
+LAYOUT offline screenshot
+LAYOUT offline checks complete
+PASS Chromium layout and mocked-control checks
+PASS Controller discovery does not enable or arm automatically
+PASS Explicit controller enable sends stop, not arm
+PASS Square requests stationary headlights ON
+PASS Headlight setting highlights only after telemetry
+PASS TPBot Triangle unassigned; obsolete accessory controls absent
+PASS X requests arming only through existing safe-area action
+PASS Left stick ALONE sends left pivot
+PASS Centring stick ALONE sends release
+PASS Right stick direction ALONE sends right pivot
+PASS R2 drives using pressure UART command
+PASS Trigger plus stick sends forward curve without pivot
+PASS Heartbeat retains curve steering
+PASS Centred stick with held R2 immediately requests straight
+PASS CAR forward-left-right-straight sequence keeps F commands, no pivot, release or rearm
+PASS Lighting controls disabled while driving
+PASS Keyboard WASD cannot compete in controller mode
+PASS Releasing R2 requests immediate zero
+PASS D-pad increases speed while released
+PASS R1 does not send removed horn
+PASS Circle sends full stop/disarm
+PASS Lost controller stops and requires explicit re-enable
+TOTAL 21 gamepad page cases PASS
+PASS 5 connection-failure scenarios
+PASS Rejects unsupported mapping
+PASS R2 pressure and no L1 required
+PASS L2 reverse pressure
+PASS Stick alone turns right
+PASS Steering also works with held trigger
+PASS Both triggers latch zero until both released
+PASS Neutral release required after arming
+PASS Invalid trigger fails closed
+PASS Controller loss stops and disables
+PASS Focus loss stops
+PASS Circle stop has priority
+PASS Power quantisation bounded
+PASS Stick left power and centre stop
+PASS Both triggers override deflected stick
+PASS Deflected stick at enable requires centring
+PASS Square is stationary lighting edge, never drive
+PASS Triangle suppressed with a held trigger
+PASS Steering curve is monotonic, bounded and symmetric with R2
+PASS Reverse trigger retains analog pressure while steering
+PASS Trigger steering deadzone prevents centre jitter
+PASS Changing stick at fixed throttle changes steering not pressure
+PASS Curve wire formatter rejects invalid or pivot steering
+PASS CAR full throttle with left and right stick never becomes a pivot or loses throttle
+PASS D-pad left is edge-only indicator, not steering
+PASS D-pad right indicator remains independent while driving
+PASS Opposite D-pad directions together do not toggle either signal
+PASS Touchpad click overrides held throttle and resets neutral latch
+PASS Circle overrides simultaneous touchpad and indicator
+PASS Touchpad mode switch works while AUTO rejects manual direction
+PASS Controller without touchpad button remains supported
+TOTAL 30 gamepad cases PASS
+PASS Fresh page never opens chooser or connects by itself
+PASS Exact saved ID auto-connects without chooser, STOP precedes HELLO, never ARM
+PASS No automatic switch to a different authorised device
+PASS Revoked permission never launches chooser automatically
+PASS Disabled remembered preference survives and does not auto-connect
+PASS Missing getDevices falls back visibly, no settings or chooser forced
+PASS Lookup rejection is bounded and does not retry
+PASS Hung lookup times out without auto retry
+PASS Forget during lookup cancels late result
+PASS Cancel during lookup blocks late automatic connection
+PASS Explicit Find Pip supersedes a pending remembered lookup
+PASS First explicit choice is saved only after matching stopped telemetry
+PASS Auto-connected nonstopped telemetry is not accepted as ready
+PASS Auto-connect requires zero-wheel stopped telemetry
+PASS Auto-connect hang retains existing12second GATT timeout and cancellation
+PASS Missing firmware response times out without restoring motion or retrying
+PASS Disconnect does not auto-reconnect in the same page session
+PASS Connect saved Pip performs an explicit retry without a chooser
+PASS Storage blocked does not prevent normal explicit connection
+PASS Forget saved choice leaves current connection untouched and disables future auto-connect
+PASS Turning off remember during a saved GATT attempt cancels late completion
+TOTAL 21 remembered-connection cases PASS
+PASS 5 Chromium remembered-connection cases
+PASS Offline hides marker and labels stale/not-live state
+PASS Live front echo displays one point, not an obstacle model
+PASS Larger distance moves marker forward, not sideways
+PASS Far distance clamped to labelled view edge with exact spoken number
+PASS Unknown or invalid range hides echo 0
+PASS Unknown or invalid range hides echo -1
+PASS Unknown or invalid range hides echo NaN
+PASS Unknown or invalid range hides echo Infinity
+PASS Unknown or invalid range hides echo undefined
+PASS Unknown or invalid range hides echo 64
+PASS Unknown or invalid range hides echo 1001
+PASS Loss of fresh telemetry removes previous positive echo
+PASS Repeated same reading does not mutate DOM again
+PASS Presentation module contains no input, transport, animation or scheduling calls
+PASS TPBot view is an explicit schematic, not the old chassis photograph
+TOTAL 15 sonar visual cases PASS
+PASS 7 GATT ownership cleanup cases
+PASS 40405 TPBot V1 encoder equivalence vectors
+PASS 34 rc split compiled cases
+PASS Handshake never arms
+PASS Safe-area confirmation required
+PASS X arms only this firmware profile
+PASS Countdown heartbeat stays live
+PASS Only RC trigger requests drive
+PASS Touchpad STOP never switches project
+PASS Old driving telemetry cannot release STOP latch
+PASS Theme defaults dark
+PASS Light theme persists
+PASS Dark mode can be restored
+PASS Rearming remains fixed-profile
+PASS Indicators stay independent of driving
+PASS Circle disarms
+PASS Focus loss disarms
+PASS Controller loss disarms
+PASS Wrong arm command was never sent
+PASS 16 split page cases
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

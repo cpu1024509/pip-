@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="scene-svg" viewBox="0 0 640 480" role="img" aria-labelledby="sceneTitle sceneDesc">
+<title id="sceneTitle">TPBot 3D-style schematic and single front sonar distance</title>
+<desc id="sceneDesc">Static TPBot schematic, not measured pose. No live distance. Not a 3D scan, camera or room map.</desc>
+<defs>
+ <linearGradient id="floorFade" x2="0" y2="1"><stop stop-color="#7899c4" stop-opacity=".025"/><stop offset="1" stop-color="#7899c4" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="beamFill" x2="0" y2="1"><stop stop-color="#adc6ff" stop-opacity=".02"/><stop offset="1" stop-color="#adc6ff" stop-opacity=".15"/></linearGradient>
+ <linearGradient id="shellTop" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#f4f8ff"/><stop offset="1" stop-color="#bdd8ed"/></linearGradient>
+ <linearGradient id="shellSide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#85accb"/><stop offset="1" stop-color="#456e91"/></linearGradient>
+ <linearGradient id="wheel" x1="0" x2="1"><stop stop-color="#101720"/><stop offset=".48" stop-color="#394b5d"/><stop offset=".8" stop-color="#172331"/><stop offset="1" stop-color="#0c141e"/></linearGradient>
+ <radialGradient id="sensor"><stop stop-color="#263849"/><stop offset=".55" stop-color="#101b27"/><stop offset=".64" stop-color="#5a7287"/><stop offset=".79" stop-color="#dee8f1"/><stop offset=".9" stop-color="#8da7bb"/><stop offset="1" stop-color="#263d50"/></radialGradient>
+ <filter id="softShadow" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<!-- Decorative reference floor: no measured geometry or obstacles are inferred. -->
+<path d="M214 80H426L594 443H46Z" fill="url(#floorFade)"/>
+<g class="floor-grid" fill="none" stroke="#8896aa" stroke-width=".8" opacity=".16">
+ <path d="M214 80L46 443M250 80L137 443M285 80L229 443M320 80V443M355 80L411 443M390 80L503 443M426 80L594 443"/>
+ <path d="M214 80H426M240 136H452M214 192H478M188 248H504M162 304H530M136 360H556M110 416H582"/>
+</g>
+<g class="front-beam">
+ <path d="M320 304L240 80H400Z" fill="url(#beamFill)"/>
+ <path d="M320 304L240 80M320 304L400 80" fill="none" stroke="#adc6ff" stroke-width="1" stroke-dasharray="3 6" opacity=".3"/>
+ <path d="M320 304V80" fill="none" stroke="#adc6ff" stroke-width="1" stroke-dasharray="2 7" opacity=".4"/>
+</g>
+<!-- Every labelled tick matches the marker's illustrative linear distance mapping. -->
+<g class="scene-type" fill="#96a6bd" font-size="10" font-family="Arial,sans-serif">
+ <text x="450" y="84">200 cm</text><text x="475" y="140">150</text><text x="501" y="196">100</text><text x="526" y="252">50</text><text x="550" y="308">0</text>
+ <text x="450" y="57" font-size="8" letter-spacing="1.2">DISPLAY SCALE</text>
+</g>
+<g id="rangeMarker" visibility="hidden" transform="translate(320 192)">
+ <ellipse rx="26" ry="9" fill="#adc6ff" opacity=".12"/>
+ <path d="M-22 0H22" stroke="#adc6ff" stroke-width="2"/>
+ <circle r="10" fill="none" stroke="#adc6ff" opacity=".6"/>
+ <circle r="4" fill="#adc6ff" stroke="#adc6ff"/>
+</g>
+<!-- Static chassis reference. It never rotates or moves from wheel command telemetry. -->
+<ellipse cx="320" cy="410" rx="143" ry="22" fill="#000" opacity=".25" filter="url(#softShadow)"/>
+<g class="tpbot-schematic" aria-label="Illustrated standard TPBot reference, not a live pose">
+ <g fill="url(#wheel)" stroke="#51677c" stroke-width="1.4">
+  <path d="M203 341q-14 3-13 18v39q2 15 18 15l19-6v-68Z"/>
+  <path d="M437 341q14 3 13 18v39q-2 15-18 15l-19-6v-68Z"/>
+ </g>
+ <g fill="none" stroke="#70879d" opacity=".24" stroke-width="1"><path d="M199 351v45m7-47v50m7-51v49M441 351v45m-7-47v50m-7-51v49"/></g>
+ <path d="M226 335Q320 297 414 335L424 395Q320 451 216 395Z" fill="url(#shellSide)" stroke="#5c84a5" stroke-width="2"/>
+ <path d="M226 329Q320 292 414 329L404 380Q320 420 236 380Z" fill="url(#shellTop)" stroke="#a4c6df" stroke-width="1.5"/>
+ <path d="M236 379Q320 421 404 379" fill="none" stroke="#eef8ff" stroke-width="2" opacity=".7"/>
+ <path d="M245 345Q320 321 395 345" fill="none" stroke="#3c6f91" stroke-width="7"/>
+ <path d="M245 345Q320 321 395 345" fill="none" stroke="#adc6ff" stroke-width="2" opacity=".9"/>
+ <path d="M273 312Q320 298 367 312L364 340Q320 352 276 340Z" fill="#27485f" stroke="#9dc0d5" stroke-width="1.4"/>
+ <ellipse cx="297" cy="322" rx="15" ry="14" fill="url(#sensor)"/><ellipse cx="343" cy="322" rx="15" ry="14" fill="url(#sensor)"/>
+ <path d="M285 365l35-9 35 9v29l-35 10-35-10Z" fill="#253d53" stroke="#6d90af" stroke-width="1"/>
+ <g fill="#e5c88c" opacity=".65"><circle cx="307" cy="369" r="1.5"/><circle cx="320" cy="366" r="1.5"/><circle cx="333" cy="369" r="1.5"/><circle cx="307" cy="380" r="1.5"/><circle cx="320" cy="377" r="1.5"/><circle cx="333" cy="380" r="1.5"/><circle cx="307" cy="391" r="1.5"/><circle cx="320" cy="388" r="1.5"/><circle cx="333" cy="391" r="1.5"/></g>
+ <text x="320" y="424" text-anchor="middle" fill="#a6c6df" font-size="9" font-family="Arial,sans-serif" letter-spacing="3">TPBOT</text>
+</g>
+<g class="scene-type" fill="#96a6bd" font-size="8" font-family="Arial,sans-serif" letter-spacing="1.2">
+ <text x="320" y="462" text-anchor="middle">STATIC REFERENCE · NOT MEASURED POSE · NOT TO SCALE</text>
+</g>
+</svg>

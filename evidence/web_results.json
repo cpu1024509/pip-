@@ -1,0 +1,5 @@
+{
+  "count": 47,
+  "assertions": "PASS",
+  "scope": "Pure JS queue/parser plus jsdom page and mocked Web Bluetooth; no real browser radio or hardware"
+}

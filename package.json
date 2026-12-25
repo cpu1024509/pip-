@@ -1,0 +1,15 @@
+{
+  "name": "pip-rc",
+  "version": "2.72.6",
+  "private": true,
+  "description": "Material-inspired RC control for standard TPBot V1, micro:bit V2.21",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "test": "node tools/test_web.js && node tools/test_browser.cjs && node tools/test_gamepad_page.cjs && node tools/test_connection_failures.cjs && node tools/test_gamepad.cjs && node tools/test_remembered.cjs && node tools/test_remembered_browser.cjs && node tools/test_sonar.cjs && node tools/test_gatt_cleanup.cjs && node tools/test_tpbot_protocol.cjs && node tools/test_split_compiled.js && node tools/test_split_page.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "playwright": "1.56.1",
+    "prettier": "3.6.2"
+  }
+}

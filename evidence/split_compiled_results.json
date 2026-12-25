@@ -1,0 +1,457 @@
+{
+  "profile": "rc",
+  "count": 34,
+  "assertions": "PASS",
+  "scope": "Actual emitted simulator functions with explicit peripheral stubs; not hardware",
+  "results": [
+    {
+      "name": "RC final write denies expired direction",
+      "packets": [
+        {
+          "at": 1450,
+          "addr": 16,
+          "bytes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RC final write denies expired lease",
+      "packets": [
+        {
+          "at": 1600,
+          "addr": 16,
+          "bytes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RC final write denies release required",
+      "packets": [
+        {
+          "at": 1000,
+          "addr": 16,
+          "bytes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RC final write denies missing direction",
+      "packets": [
+        {
+          "at": 1000,
+          "addr": 16,
+          "bytes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RC final write denies stale sampler",
+      "packets": [
+        {
+          "at": 1000,
+          "addr": 16,
+          "bytes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RC final write denies lost link",
+      "packets": [
+        {
+          "at": 1000,
+          "addr": 16,
+          "bytes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RC fresh direction within limit remains permitted",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT wrong-profile explicit arm is rejected",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching arm starts countdown request only, no motor",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching arm requires handshake",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching arm rejected during running",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching arm rejected during remoteManual",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching arm rejected during startupPending",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching arm rejected during startupWarning",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching arm rejected during startupScanning",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching arm rejected during browserSession",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching arm rejected during browserAutoMode",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT physical A follows profile",
+      "packets": [
+        {
+          "at": 1000,
+          "addr": 16,
+          "bytes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT motor permission blocks opposite mode even if state injected",
+      "packets": [
+        {
+          "at": 1000,
+          "addr": 16,
+          "bytes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT motor permission accepts matching established mode",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching mode respects motor interlock startupPending",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching mode respects motor interlock startupWarning",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching mode respects motor interlock compassPreparing",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT matching mode respects motor interlock aiParking",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT epoch mismatch denies motor permission",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT explicit STOP cancels both states and sends zero",
+      "packets": [
+        {
+          "at": 1000,
+          "addr": 16,
+          "bytes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT physical A+B always stops",
+      "packets": [
+        {
+          "at": 1000,
+          "addr": 16,
+          "bytes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT indicators never move wheels 1",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT indicators never move wheels 2",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT current epoch heartbeat renews established session",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT stale epoch heartbeat does not renew session",
+      "packets": [],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT expired browser lease stops and cannot resume by heartbeat",
+      "packets": [
+        {
+          "at": 1600,
+          "addr": 16,
+          "bytes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SPLIT full forward raw request remains 100/100 without trim",
+      "packets": [
+        {
+          "at": 1000,
+          "addr": 16,
+          "bytes": [
+            1,
+            100,
+            100,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        100,
+        100
+      ]
+    },
+    {
+      "name": "SPLIT RC forward reaches full100 with explicit ceiling and held control",
+      "packets": [
+        {
+          "at": 1000,
+          "addr": 16,
+          "bytes": [
+            1,
+            100,
+            100,
+            0
+          ]
+        }
+      ],
+      "stops": [],
+      "accepted": [
+        100,
+        100
+      ]
+    }
+  ]
+}

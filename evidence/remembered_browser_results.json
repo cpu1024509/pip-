@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "count": 5,
+  "results": [
+    "Saved permission exact-ID connection bypasses chooser, STOP before HELLO, controls remain disarmed",
+    "Revoked/missing saved permission never auto-selects another authorised board or opens chooser",
+    "Forgetting while lookup is pending prevents late connect",
+    "No reconnect loop or drive resumption after radio disconnect",
+    "Unsupported remembered-device API gives explicit manual browser-chooser fallback"
+  ],
+  "scope": "Real headless Chromium file-page UI with mocked Bluetooth permission/device/telemetry and controlled timers. No real browser permission persistence or PC pairing/radio validation."
+}

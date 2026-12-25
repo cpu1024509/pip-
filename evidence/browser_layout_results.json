@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "viewports": [
+    "1440×1120",
+    "390×844"
+  ],
+  "checks": [
+    "No page JS errors",
+    "No horizontal overflow",
+    "Offline controls disabled",
+    "Accessible help expanded state",
+    "Mocked connection handshake",
+    "Live mock central distance",
+    "Explicit arm",
+    "Countdown movement disabled",
+    "Manual ready enables controls",
+    "W direction",
+    "Key-release stop",
+    "Safety hold disables movement",
+    "Release hold control",
+    "Full STOP"
+  ],
+  "scope": "Real headless Chromium layout and interaction; Web Bluetooth/device/telemetry mocked. No physical radio or robot test."
+}

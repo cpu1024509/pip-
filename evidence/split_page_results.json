@@ -1,0 +1,6 @@
+{
+  "profile": "RC",
+  "status": "PASS",
+  "count": 16,
+  "scope": "jsdom with mocked Bluetooth/Gamepad; no physical test"
+}

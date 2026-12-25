@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "count": 5,
+  "results": [
+    "Hung GATT connect times out, disconnects, enables manual retry; no automatic retry/arm",
+    "Service discovery errors retain specific message, reset UI and do not arm",
+    "Notification enable timeout cannot start handshake or control",
+    "Cancel closes late-opened GATT and invalidates attempt; late GATT completion cannot discover service, handshake, arm or overwrite cancellation",
+    "Missing firmware reply times out separately and leaves controls disarmed"
+  ],
+  "scope": "Headless Chromium with mocked Bluetooth and controlled timers. Not real OS/pairing/radio validation."
+}

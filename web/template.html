@@ -1,0 +1,495 @@
+<!doctype html>
+
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="dark light" name="color-scheme" />
+    <meta content="#111113" name="theme-color" />
+    <title>Pip RC · Drive &amp; front sonar</title>
+    <style>
+      /*STYLES*/
+    </style>
+  </head>
+  <body data-project="RC">
+    <svg aria-hidden="true" style="display: none">
+      <defs>
+        <symbol id="i-up" viewbox="0 0 24 24">
+          <path d="M12 19V5m-5 5 5-5 5 5"></path>
+        </symbol>
+        <symbol id="i-down" viewbox="0 0 24 24">
+          <path d="M12 5v14m-5-5 5 5 5-5"></path>
+        </symbol>
+        <symbol id="i-left" viewbox="0 0 24 24">
+          <path d="M19 12H5m5-5-5 5 5 5"></path>
+        </symbol>
+        <symbol id="i-right" viewbox="0 0 24 24">
+          <path d="M5 12h14m-5-5 5 5-5 5"></path>
+        </symbol>
+        <symbol id="i-stop" viewbox="0 0 24 24">
+          <rect height="14" rx="3" width="14" x="5" y="5"></rect>
+        </symbol>
+        <symbol id="i-lock" viewbox="0 0 24 24">
+          <rect height="10" rx="2" width="14" x="5" y="10"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        </symbol>
+        <symbol id="i-shield" viewbox="0 0 24 24">
+          <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"></path>
+          <path d="m8.5 12 2.5 2.5 4.5-5"></path>
+        </symbol>
+        <symbol id="i-radio" viewbox="0 0 24 24">
+          <circle cx="12" cy="12" r="1.5"></circle>
+          <path
+            d="M8 8a5.7 5.7 0 0 0 0 8m8-8a5.7 5.7 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"
+          ></path>
+        </symbol>
+        <symbol id="i-activity" viewbox="0 0 24 24">
+          <path d="M3 12h4l3-7 4 14 3-7h4"></path>
+        </symbol>
+        <symbol id="i-eye" viewbox="0 0 24 24">
+          <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </symbol>
+        <symbol id="i-bot" viewbox="0 0 24 24">
+          <rect height="13" rx="5" width="16" x="4" y="6"></rect>
+          <path d="M12 3v3m-4 7v-2m8 2v-2m-7 5h6"></path>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="shell">
+      <header class="topbar">
+        <div class="identity">
+          <div class="app-icon">
+            <svg aria-hidden="true"><use href="#i-bot"></use></svg>
+          </div>
+          <div class="wordmark">Pip <span>RC workspace</span></div>
+        </div>
+        <div class="top-actions">
+          <span class="connection" id="connection" role="status">OFFLINE</span
+          ><button class="primary" id="connect">Find Pip</button
+          ><button class="secondary" disabled="" id="disconnect">
+            Disconnect</button
+          ><button class="icon-button theme-button" id="theme" type="button" aria-label="Switch to light mode" aria-pressed="true" title="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button
+            aria-controls="helpPanel"
+            aria-expanded="false"
+            aria-label="Connection help"
+            class="icon-button"
+            id="help"
+          >
+            ?
+          </button>
+        </div>
+      </header>
+      <main>
+        <div class="hero">
+          <div>
+            <div class="eyebrow">TPBOT · REMOTE CONTROL</div><h1>Under your control.</h1><p>Controller or keyboard. Always explicitly armed.</p>
+          </div>
+          <span class="version">RC · 2.72.6</span>
+        </div>
+        <div aria-live="polite" class="notice" id="notice" role="status">
+          Connect to get started. Pip stays stopped until you explicitly arm
+          control.
+        </div>
+
+        <div class="manual-warning" role="note">
+          <strong>Manual front-distance avoidance OFF. </strong>You must stop
+          for obstacles and edges. Circle / STOP disarms. Autonomous driving is unavailable in this RC HEX.
+        </div>
+        <div class="workspace">
+          <section class="card drive">
+            <div class="card-heading">
+              <h2>Drive controls</h2>
+              <span class="badge">HOLD TO MOVE</span>
+            </div>
+            <section aria-label="PS5 controller input" class="gamepad-panel">
+              <div>
+                <strong>PS5 controller</strong>
+                <p id="gamepadStatus" role="status">
+                  Connect DualSense to your PC, then press a controller button.
+                </p>
+              </div>
+              <button class="secondary" disabled="" id="gamepadEnable">
+                Use controller
+              </button>
+            </section>
+            <p class="card-intro">
+              RC-only HEX · standard TPBot V1 · shared RGB headlights. Movement timings are uncalibrated.
+            </p>
+            <p id="driveSelection" role="status">
+              RC only · X arms · touchpad STOP
+            </p>
+            <details class="control-guide">
+              <summary>Controller buttons</summary>
+              <div class="gamepad-legend">
+                <span><b>R2</b> Forward</span><span><b>L2</b> Reverse</span>
+                <span><b>Left stick</b> Steer · alone pivots</span>
+                <span><b>✕</b> Arm</span><span><b>○</b> Stop</span>
+                <span><b>D-pad ↑ ↓</b> Power</span>
+                <span><b>D-pad ← →</b> Toggle indicators</span>
+                <span><b>Touchpad click</b> STOP · change HEX to change project</span>
+                <span><b>□</b> Headlights</span
+                ><span><b>△</b> Unassigned</span>
+              </div>
+            </details>
+            <p class="card-intro">
+              R2 + left stick: drive and steer. Stick alone: pivot. Or hold
+              WASD.
+            </p>
+            <div aria-label="Hold-to-move controls" class="keys" role="group">
+              <button
+                aria-label="Hold W to move forward"
+                class="key w"
+                data-key="w"
+                disabled=""
+              >
+                <svg aria-hidden="true"><use href="#i-up"></use></svg
+                ><span>W</span>
+              </button>
+              <button
+                aria-label="Hold A to turn left"
+                class="key a"
+                data-key="a"
+                disabled=""
+              >
+                <svg aria-hidden="true"><use href="#i-left"></use></svg
+                ><span>A</span>
+              </button>
+              <button
+                aria-label="Hold S to reverse"
+                class="key s"
+                data-key="s"
+                disabled=""
+              >
+                <svg aria-hidden="true"><use href="#i-down"></use></svg
+                ><span>S</span>
+              </button>
+              <button
+                aria-label="Hold D to turn right"
+                class="key d"
+                data-key="d"
+                disabled=""
+              >
+                <svg aria-hidden="true"><use href="#i-right"></use></svg
+                ><span>D</span>
+              </button>
+            </div>
+            <div class="direction" id="direction">MOTORS RELEASED</div>
+            <p class="keyboard-note"><kbd>esc</kbd> stop &amp; disarm</p>
+            <div class="speed-controls">
+              <div class="speed-heading">
+                <span>Power ceiling</span><strong id="speedValue">—</strong>
+              </div>
+              <div
+                aria-label="Selected forward power percentage"
+                class="speed-buttons"
+                role="group"
+              >
+                <button
+                  aria-pressed="false"
+                  data-speed="20"
+                  disabled=""
+                  type="button"
+                >
+                  20%</button
+                ><button
+                  aria-pressed="false"
+                  data-speed="35"
+                  disabled=""
+                  type="button"
+                >
+                  35%</button
+                ><button
+                  aria-pressed="false"
+                  data-speed="50"
+                  disabled=""
+                  type="button"
+                >
+                  50%</button
+                ><button
+                  aria-pressed="false"
+                  data-speed="75"
+                  disabled=""
+                  type="button"
+                >
+                  75%</button
+                ><button
+                  aria-pressed="false"
+                  data-speed="100"
+                  disabled=""
+                  type="button"
+                >
+                  100%
+                </button>
+              </div>
+              <p aria-live="polite" class="speed-note" id="speedNote">
+                Connect to choose a speed.
+              </p>
+            </div>
+          </section>
+          <section class="card sonar">
+            <div class="card-heading">
+              <h2>Robot view</h2>
+              <span class="live-dot">Front sonar</span>
+            </div>
+            <div class="radar" id="radar">
+              <div class="scene-tag" id="sonarVisualState">NO LIVE DATA</div>
+              <div class="readout">
+                <div class="value-line">
+                  <strong id="cm">—</strong><span class="unit">cm</span>
+                </div>
+                <small>FRONT SONAR</small>
+              </div>
+              <!--SONAR_SCENE-->
+            </div>
+            <div class="sensor-label">
+              <svg aria-hidden="true"><use href="#i-radio"></use></svg
+              >Front-facing ultrasonic sensor
+            </div>
+            <div class="sonar-foot" id="sonarNote">
+              Waiting for a live sonar reading
+            </div>
+            <div class="sonar-caption">
+              3D-style schematic · one front distance · not measured pose or a 3D scan
+            </div>
+          </section>
+          <div class="side-stack">
+            <section class="card arm-panel">
+              <div class="card-heading"><h2>Ready to drive?</h2></div>
+              <div class="status-row state">
+                <label>Control state</label
+                ><strong id="mode">Not connected</strong>
+              </div>
+              <p class="card-intro">
+                Confirm a clear test area. Arming uses a stationary five-second
+                countdown.
+              </p>
+              <label class="safety-check"
+                ><input id="safe" type="checkbox" />Pip is securely raised or in
+                a clear, enclosed test area. Keys, stick and triggers are
+                released.</label
+              ><button class="primary arm" disabled="" id="arm">
+                Arm controls</button
+              ><button class="release" disabled="" id="release">
+                Clear movement hold
+              </button>
+            </section>
+
+            <section class="card stop-card">
+              <button class="stop" disabled="" id="stop">
+                <svg aria-hidden="true"><use href="#i-stop"></use></svg>Stop Pip
+              </button>
+              <p class="stop-note">
+                Zero motors &amp; disarm.<br />Physical A+B is your fallback if
+                the link fails.
+              </p>
+            </section>
+          </div>
+        </div>
+
+        <details class="settings-drawer diagnostics-drawer">
+          <summary>Session activity &amp; connection status</summary>
+          <div class="drawer-body diagnostic-grid">
+            <section class="card">
+              <div class="card-heading">
+                <div class="activity-title">
+                  <svg aria-hidden="true"><use href="#i-activity"></use></svg>
+                  <h2>Session activity</h2>
+                </div>
+                <span class="subtle">This session only</span>
+              </div>
+              <ol
+                aria-label="Recent connection and control events"
+                class="events"
+                id="events"
+              >
+                <li>No live session. No commands sent.</li>
+              </ol>
+            </section>
+            <section class="card status-card">
+              <div class="card-heading">
+                <h2>Connection &amp; motor requests</h2>
+                <span class="badge">LIVE STATUS</span>
+              </div>
+
+              <div class="status-row">
+                <label>Connected device</label
+                ><strong id="deviceName">No device selected</strong>
+              </div>
+              <div class="status-row">
+                <label>Last telemetry</label><strong id="dataAge">—</strong>
+              </div>
+              <div class="status-row">
+                <label>Robot firmware</label
+                ><strong id="firmware">Matching HEX required</strong>
+              </div>
+              <div class="divider"></div>
+              <div class="powers">
+                <div class="power">
+                  <label>LEFT REQUEST</label><strong id="leftPower">—</strong>
+                  <div class="power-bar"></div>
+                </div>
+                <div class="power">
+                  <label>RIGHT REQUEST</label><strong id="rightPower">—</strong>
+                  <div class="power-bar"></div>
+                </div>
+              </div>
+              <p class="footnote">
+                Requested motor power. Not measured wheel movement or speed.
+              </p>
+            </section>
+          </div>
+        </details>
+        <details class="settings-drawer">
+          <summary>Connection, lighting &amp; firmware</summary>
+          <div class="drawer-body">
+            <section
+              aria-label="Remembered Pip connection"
+              class="remember-panel"
+            >
+              <div>
+                <label class="remember-label"
+                  ><input checked="" id="rememberPip" type="checkbox" />Remember
+                  Pip · connect when this page opens</label
+                >
+                <p id="rememberStatus" role="status">
+                  First time: click Find Pip and choose him in the browser.
+                  Connecting stops Pip; arming stays separate.
+                </p>
+              </div>
+              <div class="remember-buttons">
+                <button class="secondary" disabled="" id="retrySaved">
+                  Connect saved Pip</button
+                ><button class="secondary" disabled="" id="forgetSaved">
+                  Forget saved Pip
+                </button>
+              </div>
+            </section>
+            <section aria-label="Robot lighting" class="card lighting-panel">
+              <div class="card-heading">
+                <h2>Robot lighting</h2>
+                <span class="badge">STATIONARY SETTINGS</span>
+              </div>
+              <div class="lighting-grid">
+                <div>
+                  <h3>Headlights <small>□ Square cycles</small></h3>
+                  <div
+                    aria-label="Headlight mode"
+                    class="lighting-options"
+                    role="group"
+                  >
+                    <button
+                      aria-pressed="false"
+                      data-light="headlights"
+                      data-value="0"
+                      disabled=""
+                    >
+                      Auto
+                    </button>
+                    <button
+                      aria-pressed="false"
+                      data-light="headlights"
+                      data-value="1"
+                      disabled=""
+                    >
+                      On
+                    </button>
+                    <button
+                      aria-pressed="false"
+                      data-light="headlights"
+                      data-value="2"
+                      disabled=""
+                    >
+                      Off
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <p class="footnote" id="lightingNote" role="status">
+                Connect Pip to change lighting.
+              </p>
+            </section>
+            <section
+              aria-label="Matching firmware download"
+              class="firmware-panel"
+            >
+              <div>
+                <span class="eyebrow">INCLUDED WITH THIS PAGE</span>
+                <h2>Pip firmware <span>v2.72.6</span></h2>
+                <p>
+                  Matching HEX embedded in this page. Save logs before flashing.
+                  Downloading never flashes Pip automatically. Hardware
+                  untested.
+                </p>
+              </div>
+              <a
+                class="firmware-download"
+                download="Pip_2726.hex"
+                href="data:application/octet-stream;base64,/*FIRMWARE_HEX_BASE64*/"
+                >Download HEX</a
+              >
+            </section>
+          </div>
+        </details>
+        <details class="safety-drawer">
+          <summary>Safety &amp; limits</summary>
+          <div class="drawer-body">
+            <section class="card">
+              <div class="boundaries">
+                <div class="boundary">
+                  <svg aria-hidden="true"><use href="#i-shield"></use></svg>
+                  <div>
+                    <strong>Movement safeguards</strong>Watchdogs can hold
+                    movement even while connected. Front-distance avoidance is
+                    OFF in browser manual mode.
+                  </div>
+                </div>
+                <div class="boundary">
+                  <svg aria-hidden="true"><use href="#i-eye"></use></svg>
+                  <div>
+                    <strong>Keep Pip in sight</strong>No rear, side or cliff
+                    sensors. Keep clear of edges, people and pets.
+                  </div>
+                </div>
+              </div>
+              <p class="footnote">
+                Held forward: selected power up to 100%, including unknown
+                range. Held reverse ≤35%, no fixed timer; stick-only pivots ≤25%
+                while held. Manual front-distance avoidance OFF; AUTO checks
+                unchanged. Software timeouts are not guaranteed physical stop
+                times.
+              </p>
+            </section>
+          </div>
+        </details>
+<section class="help-panel" hidden="" id="helpPanel"><h2>Pip RC: separate firmware.</h2>
+<p>Connect the PS5 controller to the PC, not the micro:bit. Open this matching page in desktop Chrome/Edge and choose Pip. Initial browser permission cannot be bypassed. Remembered connection never arms or resumes movement.</p>
+<p>Release controls, tick the safe-area confirmation, then click Arm or press X. Arming uses the existing stationary five-second countdown.</p><p>R2 forward; L2 reverse; stick steers with a trigger or pivots alone. Both triggers stop and require release. D-pad changes power while stopped or toggles indicators. Square cycles headlights; Triangle/R1/Space unassigned. Selected forward power can reach 100%; reverse remains capped at35%, pivots at25%. Manual front-distance avoidance is OFF; operator must stop.</p>
+<p>Circle, touchpad click, Escape and red STOP disarm. Touchpad never switches project. Physical A+B always stops. Physical A stops only in RC; it cannot start AUTO.</p>
+<p>Group headlights, indicators and logging remain. Logo short-release cycles expressions while stopped; long-release toggles Quiet mode. Faces never arm or move wheels. The sonar picture is a labelled schematic, not measured pose, a camera, or a 3D scan.</p>
+<p>Save logs before flashing. Raise wheels securely for low-power direction and STOP checks first. Never touch powered wheels. No rear, side or cliff sensor. Floor testing must be enclosed and clear of people, pets and drops. Turn timings are uncalibrated. Missing echo is unknown, not clear space.</p>
+<p>Only one HEX can be installed at a time. Flash the other project and open its matching page to change between RC and Pet. Browser-started movement stops on focus/controller/link loss or stale telemetry. No automatic arming, resumption or link-loss retry.</p></section>
+      </main>
+      <footer class="page-footer">
+        <span class="footer-lock"
+          ><svg aria-hidden="true"><use href="#i-lock"></use></svg>On your
+          computer. Under your control.</span
+        ><span
+          >Local Bluetooth · Pip firmware 2.72.6 · No automatic arming</span
+        >
+      </footer>
+    </div>
+    <script>
+      /*CORE*/
+    </script>
+    <script>
+      /*GAMEPAD*/
+    </script>
+    <script>
+      /*SONAR*/
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

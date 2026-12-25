@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "count": 21,
+  "scope": "jsdom complete page with mocked Gamepad API/Bluetooth and simulated telemetry; no real DualSense/robot"
+}

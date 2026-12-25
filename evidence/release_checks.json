@@ -1,0 +1,9 @@
+{
+  "version": "2.72.6",
+  "hex_sha256": "ed56c6a5b587d19a84b4c689f1a03f7bd3aaaf2c82a5f7362bb23d841c7604d7",
+  "physical_tests": false,
+  "github_published": false,
+  "native_used": 464988,
+  "native_free": 6052,
+  "npm_test": "PASS"
+}
