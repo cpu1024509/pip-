@@ -6,11 +6,12 @@ Remote control for the **standard ELECFREAKS TPBot V1 protocol and micro:bit V2.
 
 ## Use the release
 
-1. Save any existing robot logs before flashing. Keep your previous working HEX as rollback.
-2. Power the robot off and copy `firmware/Pip_2726.hex` onto the micro:bit. No automatic flashing.
-3. Open the downloaded `index.html` in desktop Chrome/Edge with Web Bluetooth enabled. Alternatively serve the repository from HTTPS (including GitHub Pages). Embedded previews do not provide Bluetooth.
-4. Use TPBot standby, not its built-in driving mode. Pair your controller to your PC, find Pip, release all inputs, confirm a safe area and explicitly arm. Arming has a stationary five-second countdown.
-5. First test with wheels securely raised; then a supervised enclosed clear floor, away from edges, people and pets. Never push powered wheels. Escape, Circle or STOP disarms; physical A+B is the fallback if the link fails.
+1. Use an old PC or laptop to host the controller, or an old phone that supports a compatible browser and Bluetooth. A spare device is recommended so it is not needed for other tasks.
+2. Save any existing robot logs before flashing. Keep your previous working HEX as rollback.
+3. Power the robot off and copy `firmware/Pip_2726.hex` onto the micro:bit. No automatic flashing.
+4. Open the downloaded `index.html` in desktop Chrome/Edge with Web Bluetooth enabled. Alternatively serve the repository from HTTPS (including GitHub Pages). Embedded previews do not provide Bluetooth.
+5. Use TPBot standby, not its built-in driving mode. Pair your controller to your PC, find Pip, release all inputs, confirm a safe area and explicitly arm. Arming has a stationary five-second countdown.
+6. First test with wheels securely raised; then a supervised enclosed clear floor, away from edges, people and pets. Never push powered wheels. Escape, Circle or STOP disarms; physical A+B is the fallback if the link fails.
 
 **Manual front-distance obstacle avoidance is OFF. No rear or cliff sensing. You must stop for obstacles and edges.**
 
